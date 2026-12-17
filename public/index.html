@@ -5571,6 +5571,7 @@ const GVC_CSS = `
 function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
   const [email, setEmail] = p.useState(""),
     [name, setName] = p.useState(""),
+    [phone, setPhone] = p.useState(""),
     [role, setRole] = p.useState(""),
     [st, setSt] = p.useState("idle");
   const submit = async (ev) => {
@@ -5578,6 +5579,8 @@ function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
     const v = email.trim();
     if (!name.trim()) return setSt("noname");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return setSt("invalid");
+    const pm = phone.replace(/[\s().-]/g, "").match(/^(?:\+?61|0)([2-478]\d{8})$/);
+    if (!pm) return setSt("nophone");
     if (!role) return setSt("norole");
     if (!cfg.companyId || !cfg.listId) return setSt("setup");
     setSt("sending");
@@ -5590,7 +5593,18 @@ function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
             type: "subscription",
             attributes: {
               custom_source: "GeeVee landing page",
-              profile: { data: { type: "profile", attributes: { email: v, first_name: name.trim(), properties: { role } } } },
+              profile: {
+                data: {
+                  type: "profile",
+                  attributes: {
+                    email: v,
+                    phone_number: "+61" + pm[1],
+                    first_name: name.trim(),
+                    properties: { role },
+                    subscriptions: { email: { marketing: { consent: "SUBSCRIBED" } } },
+                  },
+                },
+              },
             },
             relationships: { list: { data: { type: "list", id: cfg.listId } } },
           },
@@ -5604,6 +5618,7 @@ function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
   const msg = {
     noname: "Please enter your name.",
     invalid: "Please enter a valid email address.",
+    nophone: "Please enter a valid Australian phone number.",
     norole: "Please choose agent or agency owner.",
     setup: "The waitlist isn't connected yet.",
     error: "Something went wrong. Please try again.",
@@ -5645,6 +5660,18 @@ function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
                   st !== "idle" && st !== "sending" && setSt("idle");
                 },
               }),
+              t.jsx("input", {
+                type: "tel",
+                placeholder: "Phone",
+                "aria-label": "Phone number",
+                autoComplete: "tel",
+                value: phone,
+                "data-bad": st === "nophone" ? "" : void 0,
+                onChange: (ev) => {
+                  setPhone(ev.target.value);
+                  st !== "idle" && st !== "sending" && setSt("idle");
+                },
+              }),
               t.jsxs("label", {
                 className: "gvw-sel",
                 "data-empty": role ? void 0 : "",
@@ -5680,11 +5707,11 @@ function Waitlist({ cfg = {}, label = "Join waitlist", sec = "waitlist" }) {
 }
 const GVW_CSS = `
 .gvw{display:flex;flex-direction:column;align-items:center;gap:8px;scroll-margin-top:200px}
-.gvw-pill{display:flex;align-items:center;gap:0;height:52px;width:min(760px,92vw);box-sizing:border-box;padding:4px 4px 4px 20px;border-radius:999px;background:var(--ttl-paper);border:1px solid var(--ttl-rule);box-shadow:0 10px 30px -18px rgba(16,41,45,.35);transition:border-color .2s,box-shadow .2s}
+.gvw-pill{display:flex;align-items:center;gap:0;height:52px;width:min(900px,92vw);box-sizing:border-box;padding:4px 4px 4px 20px;border-radius:999px;background:var(--ttl-paper);border:1px solid var(--ttl-rule);box-shadow:0 10px 30px -18px rgba(16,41,45,.35);transition:border-color .2s,box-shadow .2s}
 .gvw-pill:focus-within{border-color:var(--ttl-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ttl-accent) 18%,transparent)}
 .gvw-pill[data-bad]{border-color:#d1242f}
 .gvw-pill input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--ttl-ink)}
-.gvw-pill input[type=text]{flex:.8}
+.gvw-pill input[type=text],.gvw-pill input[type=tel]{flex:.8}
 .gvw-pill>input+input,.gvw-sel{border-left:1px solid var(--ttl-rule);padding-left:16px}
 .gvw-pill [data-bad]::placeholder{color:#d1242f}
 .gvw-sel{position:relative;display:flex;align-items:center;flex:0 0 168px;height:60%;margin-right:8px;cursor:pointer}
@@ -5693,7 +5720,7 @@ const GVW_CSS = `
 .gvw-sel[data-bad] select{color:#d1242f}
 .gvw-sel svg{position:absolute;right:4px;pointer-events:none;color:var(--ttl-muted)}
 .gvw-pill .ttl-btn{flex:0 0 auto;height:44px}
-@media (max-width:640px){.gvw-pill{flex-direction:column;align-items:stretch;height:auto;padding:6px;border-radius:22px}.gvw-pill input,.gvw-sel{flex:0 0 46px;height:46px;padding:0 14px}.gvw-pill input[type=text]{flex:0 0 46px}.gvw-pill>input+input,.gvw-sel{border-left:0;border-top:1px solid var(--ttl-rule);padding-left:14px}.gvw-sel{margin:0}.gvw-sel svg{right:16px}.gvw-pill .ttl-btn{margin-top:6px;border-radius:16px}}
+@media (max-width:640px){.gvw-pill{flex-direction:column;align-items:stretch;height:auto;padding:6px;border-radius:22px}.gvw-pill input,.gvw-sel{flex:0 0 46px;height:46px;padding:0 14px}.gvw-pill input[type=text],.gvw-pill input[type=tel]{flex:0 0 46px}.gvw-pill>input+input,.gvw-sel{border-left:0;border-top:1px solid var(--ttl-rule);padding-left:14px}.gvw-sel{margin:0}.gvw-sel svg{right:16px}.gvw-pill .ttl-btn{margin-top:6px;border-radius:16px}}
 .gvw-pill input::placeholder{color:var(--ttl-muted)}
 .gvw-pill .ttl-btn{border:0;cursor:pointer;font-family:inherit}
 .gvw-pill .ttl-btn:disabled{opacity:.7;cursor:default}
