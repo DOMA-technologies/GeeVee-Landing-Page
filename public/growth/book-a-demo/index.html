@@ -207,7 +207,27 @@ const bk=$('bk'),ok=/^https:\/\/calendly\.com\/[^ ]+$/.test(CALENDLY_URL)&&!/YOU
 const IS_BOOK_PAGE=document.body.hasAttribute('data-book-page');
 let lead=null,lastFocus=null,calLoaded=false;
 try{lead=JSON.parse(sessionStorage.getItem('gv-lead')||'null')}catch(e){}
-const px=(ev,data)=>{try{if(window.fbq)fbq('track',ev,data||{})}catch(e){}};
+/* Conversions are reported to Meta twice with one id: by the pixel in the browser, and by our own
+   server (api/conversion.mjs in the site's repo, Meta's Conversions API), so a browser that blocks
+   the pixel is still counted. Meta counts the pair once. */
+const SERVER_EVENTS = '/api/conversion'; // '' switches the server copy off
+const SERVER_EVENTS_CONTACT = false; // true also gives the server the email, mobile and name, which it passes to Meta hashed
+const fbCookie=n=>{try{return (document.cookie.match('(?:^|; )'+n+'=([^;]+)')||[])[1]||''}catch(e){return ''}};
+/* An ad click arrives as ?fbclid=... in the address. Kept for this visit in the form Meta asks for. */
+let fbClick='';
+try{
+  const c=new URLSearchParams(location.search).get('fbclid'),had=sessionStorage.getItem('gv-fbc')||'';
+  if(c&&/^[\w.-]{1,500}$/.test(c)&&!had.endsWith('.'+c))sessionStorage.setItem('gv-fbc','fb.1.'+Date.now()+'.'+c);
+  fbClick=sessionStorage.getItem('gv-fbc')||'';
+}catch(e){}
+const px=(ev,data)=>{
+  const id=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+  try{if(window.fbq)fbq('track',ev,data||{},{eventID:id})}catch(e){}
+  if(!SERVER_EVENTS)return;
+  const body={event:ev,id,url:location.origin+location.pathname,content:(data||{}).content_name||'',fbp:fbCookie('_fbp'),fbc:fbCookie('_fbc')||fbClick};
+  if(SERVER_EVENTS_CONTACT&&lead)body.contact={email:lead.email,mobile:lead.mobile,name:lead.name};
+  try{fetch(SERVER_EVENTS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(()=>{})}catch(e){}
+};
 
 function open(){
   lastFocus=document.activeElement;
