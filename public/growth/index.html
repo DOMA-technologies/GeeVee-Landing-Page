@@ -2,6 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeeVee Growth: AI SEO lead generation for agencies</title>
 <meta name="description" content="GeeVee Growth finds what people in your suburbs are asking, writes the answers in your voice, and turns the readers into sale and rental appraisal requests.">
 <link rel="canonical" href="https://www.geevee.app/growth">
@@ -15,9 +16,44 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/growth/assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/growth/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
 <style>
-@font-face{font-family:'Geist';font-style:normal;font-weight:300 700;font-display:swap;src:url("/growth/assets/geist-latin.woff2") format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url("/growth/assets/inter-latin.woff2") format('woff2')}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/growth/assets/geist-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/growth/assets/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/growth/assets/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/growth/assets/inter-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 </style>
 <style>
 body{margin:0;background:#F6F7F7}
@@ -48,17 +84,29 @@ html{scroll-behavior:smooth}
 .zoom{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
 }
 @media (prefers-reduced-motion: reduce){.prog,.hdr,.rv,.tilt,.zoom,.in,.marq{animation:none!important}html{scroll-behavior:auto}}
-/* Additions for the live page (not in the design export) */
-#demo{scroll-margin-top:200px}
-#demo:focus-within{border-color:#4FBFCA!important;box-shadow:0 0 0 4px rgba(79,191,202,.18),0 12px 32px rgba(24,25,27,.06)!important}
-#demo button[disabled]{opacity:.6;cursor:default!important}
-.demo-status{margin:12px 0 0;font-size:14px;font-weight:600;color:#5B5F66}
-.demo-status:empty{display:none}
-.demo-status[data-state="error"]{color:#B3261E}
-.demo-status[data-state="done"]{color:#1A7480}
 </style>
+<style>html{scroll-padding-top:80px}*{box-sizing:border-box}@media(max-width:640px){.hdr nav a:not(.navcta){display:none}}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1961815128183247');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1961815128183247&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+
+
 <div style="min-height: 100vh; background: #F6F7F7; color: #18191B; font-family: 'Inter', Arial, sans-serif; font-size: 16px; line-height: 1.55">
 
 <div class="prog" aria-hidden="true"></div>
@@ -71,9 +119,10 @@ html{scroll-behavior:smooth}
 <nav aria-label="Main" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
 <a href="#how" style="color: #18191B; text-decoration: none; font-size: 14px; padding: 10px 12px; border-radius: 8px">How it works</a>
 <a href="#results" style="color: #18191B; text-decoration: none; font-size: 14px; padding: 10px 12px; border-radius: 8px">Results</a>
+<a href="#roi" style="color: #18191B; text-decoration: none; font-size: 14px; padding: 10px 12px; border-radius: 8px">ROI calculator</a>
 <a href="#pricing" style="color: #18191B; text-decoration: none; font-size: 14px; padding: 10px 12px; border-radius: 8px">Pricing</a>
 <a href="#faq" style="color: #18191B; text-decoration: none; font-size: 14px; padding: 10px 12px; border-radius: 8px">FAQ</a>
-<a href="#demo" style="margin-left: 8px; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px">Book a demo</a>
+<a class="navcta" href="#book" style="margin-left: 8px; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 999px">Book a demo</a>
 </nav>
 </div>
 </header>
@@ -85,17 +134,14 @@ html{scroll-behavior:smooth}
 <p class="in in3" style="margin: 10px 0 0; font-size: 17px; color: #5B5F66; max-width: 680px">GeeVee Growth finds what people in your suburbs are asking, writes the answers in your voice, and turns the readers into sale and rental appraisal requests.</p>
 <p class="in in3" style="margin: 18px 0 0; font-size: 16px; font-weight: 600">We write the answers. You approve them. Sellers and landlords find you.</p>
 
-<form class="in in4" id="demo" aria-label="Book a demo" novalidate style="margin-top: 32px; width: 100%; max-width: 760px; background: #FFFFFF; border: 1px solid #E3E4E6; border-radius: 999px; box-shadow: 0 12px 32px rgba(24,25,27,0.06); padding: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; text-align: left">
-<label style="flex: 1 1 160px; min-width: 0; padding: 6px 18px; display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 600; color: #5B5F66">Name</span><input type="text" name="name" autocomplete="name" placeholder="Your name" style="border: none; outline: none; background: transparent; font-size: 15px; padding: 2px 0"></label>
-<label style="flex: 1 1 180px; min-width: 0; padding: 6px 18px; border-left: 1px solid #E3E4E6; display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 600; color: #5B5F66">Email</span><input type="email" name="email" autocomplete="email" placeholder="you@agency.com.au" style="border: none; outline: none; background: transparent; font-size: 15px; padding: 2px 0"></label>
-<label style="flex: 1 1 150px; min-width: 0; padding: 6px 18px; border-left: 1px solid #E3E4E6; display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 600; color: #5B5F66">I am an…</span><select name="role" style="border: none; outline: none; background: transparent; font-size: 15px; padding: 2px 0"><option>Agency owner</option><option>Agent</option></select></label>
-<button type="submit" style="flex: none; border: none; background: #4FBFCA; color: #0E2F33; font: inherit; font-size: 15px; font-weight: 600; padding: 15px 26px; border-radius: 999px; cursor: pointer">Book a demo</button>
-</form>
-<p id="demo-status" class="demo-status" role="status" aria-live="polite"></p>
-<p style="margin: 14px 0 0; font-size: 13px; color: #5B5F66">See where your agency shows up in AI answers today.</p>
+<div class="in in4" id="demo" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center">
+<a class="lift" href="#book" style="background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 16px; font-weight: 600; padding: 17px 32px; border-radius: 999px; box-shadow: 0 12px 32px rgba(79,191,202,0.35)">Book a demo →</a>
+<a href="#roi" style="color: #18191B; text-decoration: none; font-size: 16px; font-weight: 600; padding: 16px 26px; border-radius: 999px; border: 1px solid #DDE0E3; background: #FFFFFF">Calculate your ROI ↓</a>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #5B5F66">See where your agency shows up in AI answers today. No payment details, no lock-in.</p>
 
 <div class="tilt" style="margin-top: 64px; width: 100%; max-width: 1080px; background: #18191B; border-radius: 22px; padding: 10px; box-sizing: border-box; box-shadow: 0 40px 80px rgba(24,25,27,0.16)">
-<img src="/growth/assets/marketing-studio-ai-seo.jpg" width="1600" height="1140" decoding="async" fetchpriority="high" alt="The GeeVee Marketing studio, AI SEO tab: citations in AI answers, questions tracked, share of answers, and the questions people ask AI assistants checked across ChatGPT, Google AI, Perplexity and Gemini" style="width: 100%; height: auto; display: block; border-radius: 14px">
+<img src="/growth/assets/marketing-studio-ai-seo.jpg" width="1600" height="1140" fetchpriority="high" alt="The GeeVee Marketing studio, AI SEO tab: citations in AI answers, questions tracked, share of answers, and the questions people ask AI assistants checked across ChatGPT, Google AI, Perplexity and Gemini" style="width: 100%; height: auto; display: block; border-radius: 14px">
 </div>
 <p style="margin: 14px 0 0; font-size: 12px; color: #5B5F66">GeeVee product screen. Sample data.</p>
 </section>
@@ -175,7 +221,7 @@ html{scroll-behavior:smooth}
 <p style="margin: 14px 0 0; font-size: 17px; color: #5B5F66; max-width: 680px">Inside a working Melbourne agency using GeeVee Growth, December 2025 to December 2026.</p>
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <figure class="zoom" style="flex: 3 1 480px; min-width: 0; margin: 0; background: #FFFFFF; border: 1px solid #E3E4E6; border-radius: 18px; padding: 14px">
-<img src="/growth/assets/ahrefs-organic-growth.png" width="1068" height="729" decoding="async" alt="Ahrefs charts for the agency’s website, December 2025 to December 2026: organic traffic and organic pages rising from July to a September peak, and keywords in positions 1 to 3 growing from almost none to over 140 before falling back" style="width: 100%; height: auto; display: block; border-radius: 10px">
+<img src="/growth/assets/ahrefs-organic-growth.png" width="1068" height="729" alt="Ahrefs charts for the agency’s website, December 2025 to December 2026: organic traffic and organic pages rising from July to a September peak, and keywords in positions 1 to 3 growing from almost none to over 140 before falling back" style="width: 100%; height: auto; display: block; border-radius: 10px">
 <figcaption style="margin: 10px 4px 0; font-size: 12px; color: #5B5F66">Ahrefs, Dec 2025 to Dec 2026. Figures read from the chart.</figcaption>
 </figure>
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -187,6 +233,137 @@ html{scroll-behavior:smooth}
 <p style="margin: 24px 0 0; font-size: 14px; color: #5B5F66; max-width: 820px">Rankings and traffic peaked in September, then fell through a run of Google updates. GeeVee Growth has since been updated for those changes, so the agency is set to climb again.</p>
 </div>
 </section>
+
+<section id="roi" aria-labelledby="roi-h">
+<style>
+#roi{background:#18191B;color:#F5F5F6;padding:112px 24px}
+#roi *{box-sizing:border-box;min-width:0}
+#roi .rw{max-width:1240px;margin:0 auto}
+#roi .rhead{display:flex;flex-wrap:wrap;gap:32px}
+#roi .rlab{flex:1 1 160px;margin:6px 0 0;font-size:13px;color:#4FBFCA;display:flex;align-items:baseline;gap:8px}
+#roi .rlab span{width:7px;height:7px;border-radius:4px;background:#4FBFCA;display:inline-block}
+#roi .rtxt{flex:999 1 640px}
+#roi h2{margin:0;font-family:'Geist',Arial,sans-serif;font-size:clamp(34px,3.6vw,48px);line-height:1.1;font-weight:400;letter-spacing:-.025em}
+#roi h2 em{font-style:normal;color:#4FBFCA}
+#roi .rsub{margin:14px 0 0;font-size:17px;color:#C4C7CC;max-width:680px}
+#roi .states{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+#roi .states button{font:600 15px 'Inter',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #3A3C41;background:#232427;color:#F5F5F6;cursor:pointer}
+#roi .states button[aria-pressed=true]{background:#4FBFCA;border-color:#4FBFCA;color:#18191B}
+#roi button:focus-visible,#roi input:focus-visible,#roi a:focus-visible{outline:3px solid #4FBFCA;outline-offset:2px}
+#roi .statenote{margin:12px 0 0;font-size:14px;color:#A9ADB3}
+#roi .grid{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){#roi .grid{grid-template-columns:minmax(0,1fr)}}
+#roi .card{background:#FFFFFF;color:#18191B;border-radius:18px;padding:22px 24px;margin-bottom:20px}
+#roi .card h3{margin:0;font:600 22px 'Geist',Arial,sans-serif;letter-spacing:-.02em}
+#roi .card .sub{margin:2px 0 16px;color:#5B5F66;font-size:15px}
+#roi .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+@media(max-width:480px){#roi .fields{grid-template-columns:minmax(0,1fr)}}
+#roi label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+#roi .fld{display:flex;align-items:center;border:1px solid #E3E4E6;border-radius:12px;background:#F6F7F7;padding:0 12px;min-height:48px}
+#roi .fld span{color:#5B5F66;font-size:15px}
+#roi .fld input{flex:1;width:100%;border:0;background:transparent;color:#18191B;font:500 17px 'Inter',sans-serif;padding:10px 6px;outline:none}
+#roi .fld:focus-within{border-color:#4FBFCA;box-shadow:0 0 0 3px rgba(79,191,202,.3)}
+#roi .hint{font-size:13px;color:#5B5F66;margin-top:5px;min-height:20px}
+#roi .reset{font:600 13px 'Inter',sans-serif;color:#1A7480;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#roi .per{margin-top:16px;padding-top:14px;border-top:1px solid #E3E4E6;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px}
+#roi .per b{font:600 18px 'Geist',Arial,sans-serif}
+#roi .side{position:sticky;top:88px}
+@media(max-width:900px){#roi .side{position:static}}
+#roi .result{background:#232427;border:1px solid #34363A;border-radius:20px;padding:26px;margin-bottom:20px}
+#roi .result h3{margin:0;font-size:16px;font-weight:600;color:#A9ADB3}
+#roi .big{font:600 clamp(40px,6vw,56px)/1.05 'Geist',Arial,sans-serif;letter-spacing:-.03em;margin:8px 0 4px;color:#fff}
+#roi .lead{color:#C4C7CC;font-size:15px;margin:0}
+#roi .periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+#roi .periods div{background:#18191B;border-radius:14px;padding:12px 14px}
+#roi .periods span{display:block;font-size:13px;color:#A9ADB3}
+#roi .periods b{font:600 20px 'Geist',Arial,sans-serif}
+#roi .row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:10px}
+#roi .bar{height:12px;border-radius:6px;background:#34363A;overflow:hidden}
+#roi .bar i{display:block;height:100%;background:#4FBFCA;border-radius:6px;transition:width .3s}
+#roi .bar.r i{background:#A7E3E8}
+#roi .potential{margin:20px 0 0;padding-top:16px;border-top:1px solid #34363A;font-size:14px;color:#C4C7CC}
+#roi .potential b{color:#fff}
+#roi .ret{margin-top:18px;background:#4FBFCA;color:#18191B;border-radius:16px;padding:16px 18px}
+#roi .ret .x{font:700 34px/1.1 'Geist',Arial,sans-serif}
+#roi .ret p{margin:4px 0 0;font-size:14px}
+#roi .ret.empty{background:#18191B;color:#C4C7CC}
+#roi .cta{margin-top:18px;display:inline-block;background:#F5F5F6;color:#18191B;text-decoration:none;font-size:15px;font-weight:600;padding:14px 24px;border-radius:999px}
+#roi .cta:hover{background:#fff}
+#roi .sources{font-size:13px;color:#A9ADB3;margin:0}
+#roi .sources a{color:#4FBFCA}
+@media(prefers-reduced-motion:reduce){#roi .bar i{transition:none}}
+</style>
+<div class="rw">
+<div class="rhead">
+<p class="rlab"><span aria-hidden="true"></span>ROI calculator</p>
+<div class="rtxt">
+<h2 class="rv" id="roi-h">What are your leads worth? <em>Run your numbers.</em></h2>
+<p class="rsub">Pick your state, enter the leads you get each week, and see what they're worth in commission and management fees against the cost of GeeVee Growth.</p>
+<div class="states" id="states" role="group" aria-label="State or territory"></div>
+<p class="statenote" id="statenote"></p>
+</div>
+</div>
+
+<div class="grid">
+<div>
+<section class="card" aria-labelledby="sh">
+<h3 id="sh">Sales leads</h3>
+<p class="sub">Sellers who ask for an appraisal or about selling.</p>
+<div class="fields">
+<div><label for="sLeads">Sales leads per week</label><div class="fld"><input id="sLeads" type="number" min="0" step="1" inputmode="decimal"></div></div>
+<div><label for="sPrice">Average sale price</label><div class="fld"><span>$</span><input id="sPrice" type="number" min="0" step="10000" inputmode="decimal"></div></div>
+<div><label for="sComm">Commission</label><div class="fld"><input id="sComm" type="number" min="0" step="0.01" inputmode="decimal"><span>%</span></div><div class="hint" id="sCommHint"></div></div>
+<div><label for="sConv">Leads that become a sale</label><div class="fld"><input id="sConv" type="number" min="0" max="100" step="1" inputmode="decimal"><span>%</span></div><div class="hint">Your own estimate</div></div>
+</div>
+<div class="per"><span>Value of one sale</span><b id="sEach"></b></div>
+</section>
+
+<section class="card" aria-labelledby="rh">
+<h3 id="rh">Rental leads</h3>
+<p class="sub">Landlords who ask about leasing or management.</p>
+<div class="fields">
+<div><label for="rLeads">Rental leads per week</label><div class="fld"><input id="rLeads" type="number" min="0" step="1" inputmode="decimal"></div></div>
+<div><label for="rRent">Average weekly rent</label><div class="fld"><span>$</span><input id="rRent" type="number" min="0" step="10" inputmode="decimal"><span>/wk</span></div></div>
+<div><label for="rMgmt">Management fee</label><div class="fld"><input id="rMgmt" type="number" min="0" step="0.1" inputmode="decimal"><span>% of rent</span></div><div class="hint" id="rMgmtHint"></div></div>
+<div><label for="rLet">Letting fee</label><div class="fld"><input id="rLet" type="number" min="0" step="0.1" inputmode="decimal"><span>weeks</span></div><div class="hint" id="rLetHint"></div></div>
+<div><label for="rConv">Leads that become a managed property</label><div class="fld"><input id="rConv" type="number" min="0" max="100" step="1" inputmode="decimal"><span>%</span></div><div class="hint">Your own estimate</div></div>
+</div>
+<div class="per"><span>Value of one managed property, first year</span><b id="rEach"></b></div>
+</section>
+
+<section class="card" aria-labelledby="ch">
+<h3 id="ch">GeeVee Growth</h3>
+<p class="sub">AI SEO lead generation, $99 a month.</p>
+<div class="fields">
+<div><label for="cost">Price per month</label><div class="fld"><span>$</span><input id="cost" type="number" min="0" step="10" inputmode="decimal" placeholder="Enter your price"></div></div>
+</div>
+</section>
+</div>
+
+<div class="side">
+<section class="result" aria-live="polite">
+<h3>Expected value of your leads, per year</h3>
+<div class="big" id="yr"></div>
+<p class="lead" id="yrNote"></p>
+<div class="periods">
+<div><span>Per week</span><b id="wk"></b></div>
+<div><span>Per month</span><b id="mo"></b></div>
+<div><span>Per year</span><b id="yr2"></b></div>
+</div>
+<div>
+<div class="row"><span>Sales</span><div class="bar"><i id="sBar"></i></div><b id="sYr"></b></div>
+<div class="row"><span>Rentals</span><div class="bar r"><i id="rBar"></i></div><b id="rYr"></b></div>
+</div>
+<p class="potential">If every lead converted: <b id="pot"></b> a year.</p>
+<div class="ret empty" id="ret"><div class="x" id="retX">Enter your price</div><p id="retNote">Add your GeeVee Growth cost per month to see the return.</p></div>
+<a class="cta" href="#book">Book a demo to go through your numbers</a>
+</section>
+<p class="sources">Commission and fee defaults are state averages; edit any of them to match your agency. Commission: OpenAgent state averages including GST, Jan 2025 to Oct 2026 (<a href="https://www.openagent.com.au/blog/cost-selling-house" target="_blank" rel="noopener">source</a>). Management and letting fees: approximate LocalAgentFinder 2026 averages (<a href="https://www.localagentfinder.com.au/blog/property-management-commission-fees" target="_blank" rel="noopener">source</a>). Rental value counts the first year's management fees plus one letting fee. A year is 52 weeks. Lead numbers, prices and conversion rates are sample figures until you change them. This is an estimate, not a guarantee of leads or income.</p>
+</div>
+</div>
+</div>
+</section>
+
 
 <section aria-labelledby="cmp-h" style="background: #EEF1F2; padding: 112px 24px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px">
@@ -228,9 +405,9 @@ html{scroll-behavior:smooth}
 <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px">
 <div class="rv lift" style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E4E6; border-radius: 22px; padding: 32px; display: flex; flex-direction: column">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #1A7480">GEEVEE GROWTH</p>
-<p style="margin: 14px 0 0; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Geist', Arial, sans-serif; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.03em">$100</span><span style="font-size: 16px; color: #5B5F66">per month</span></p>
+<p style="margin: 14px 0 0; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Geist', Arial, sans-serif; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.03em">$99</span><span style="font-size: 16px; color: #5B5F66">per month</span></p>
 <p style="margin: 12px 0 0; font-size: 15px; color: #5B5F66">AI SEO and marketing. Upgrade to GeeVee Advantage any time.</p>
-<a href="#demo" style="margin-top: 24px; align-self: flex-start; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px">Book a demo</a>
+<a href="#book" style="margin-top: 24px; align-self: flex-start; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: 999px">Book a demo</a>
 </div>
 <div class="rv d1" style="flex: 1 1 320px; min-width: 0; background: #EEF1F2; border-radius: 22px; padding: 32px">
 <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #5B5F66">EVERY SUBSCRIPTION INCLUDES</p>
@@ -256,7 +433,7 @@ html{scroll-behavior:smooth}
 <details style="border-bottom: 1px solid #DDE0E3"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 17px">Does anything get published without me?<span class="faq-plus" aria-hidden="true" style="font-size: 22px; color: #5B5F66; transition: transform 0.2s">+</span></summary><p style="margin: 0 0 20px; color: #5B5F66; max-width: 760px">No. GeeVee drafts every article and post in your voice, and nothing goes live until you approve it.</p></details>
 <details style="border-bottom: 1px solid #DDE0E3"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 17px">Where do the leads go?<span class="faq-plus" aria-hidden="true" style="font-size: 22px; color: #5B5F66; transition: transform 0.2s">+</span></summary><p style="margin: 0 0 20px; color: #5B5F66; max-width: 760px">Appraisal requests and enquiries land in the GeeVee inbox, matched to the contact, with a reply drafted for you to approve.</p></details>
 <details style="border-bottom: 1px solid #DDE0E3"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 17px">What happens when Google changes?<span class="faq-plus" aria-hidden="true" style="font-size: 22px; color: #5B5F66; transition: transform 0.2s">+</span></summary><p style="margin: 0 0 20px; color: #5B5F66; max-width: 760px">Rankings move with Google and AI updates. GeeVee tracks your rankings and AI citations every week, and Growth is updated as search changes.</p></details>
-<details style="border-bottom: 1px solid #DDE0E3"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 17px">What does it cost?<span class="faq-plus" aria-hidden="true" style="font-size: 22px; color: #5B5F66; transition: transform 0.2s">+</span></summary><p style="margin: 0 0 20px; color: #5B5F66; max-width: 760px">$100 a month, with no setup fees and no lock-in contract.</p></details>
+<details style="border-bottom: 1px solid #DDE0E3"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 17px">What does it cost?<span class="faq-plus" aria-hidden="true" style="font-size: 22px; color: #5B5F66; transition: transform 0.2s">+</span></summary><p style="margin: 0 0 20px; color: #5B5F66; max-width: 760px">$99 a month, with no setup fees and no lock-in contract.</p></details>
 </div>
 <p style="margin: 24px 0 0; font-size: 14px; color: #5B5F66">For any other questions, reach out to <a href="mailto:hello@geevee.app">hello@geevee.app</a></p>
 </div>
@@ -266,7 +443,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center">
 <h2 class="rv" id="end-h" style="margin: 0; font-family: 'Geist', Arial, sans-serif; font-size: clamp(38px, 4.6vw, 60px); line-height: 1.06; font-weight: 400; letter-spacing: -0.03em">Get found. <span style="color: #4FBFCA">Let sellers &amp; landlords come to you.</span></h2>
 <p style="margin: 18px 0 0; font-size: 17px; color: #C4C7CC; max-width: 620px">See where your agency shows up in AI answers today, and what it would take to be the name they give.</p>
-<a class="lift" href="#demo" style="margin-top: 32px; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 16px; font-weight: 600; padding: 16px 30px; border-radius: 999px">Book a demo</a>
+<a class="lift" href="#book" style="margin-top: 32px; background: #4FBFCA; color: #0E2F33; text-decoration: none; font-size: 16px; font-weight: 600; padding: 16px 30px; border-radius: 999px">Book a demo</a>
 </div>
 </section>
 
@@ -279,69 +456,318 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+
+
+
+
+
 <script>
-(function () {
-  var form = document.getElementById("demo");
-  var status = document.getElementById("demo-status");
-  if (!form || !status) return;
-  var button = form.querySelector("button");
-  // Same Klaviyo account and list as the waitlist form on the home page.
-  var KLAVIYO = { companyId: "VwV7Rd", listId: "XsCvxP" };
-
-  function say(state, text) {
-    status.setAttribute("data-state", state);
-    status.textContent = text;
-  }
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var name = form.elements.name.value.trim();
-    var email = form.elements.email.value.trim();
-    var role = form.elements.role.value;
-    if (!name) {
-      say("error", "Please enter your name.");
-      form.elements.name.focus();
-      return;
-    }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      say("error", "Please enter a valid email address.");
-      form.elements.email.focus();
-      return;
-    }
-    button.disabled = true;
-    say("sending", "Sending…");
-    fetch("https://a.klaviyo.com/client/subscriptions?company_id=" + encodeURIComponent(KLAVIYO.companyId), {
-      method: "POST",
-      headers: { "Content-Type": "application/vnd.api+json", revision: "2024-10-15" },
-      body: JSON.stringify({
-        data: {
-          type: "subscription",
-          attributes: {
-            custom_source: "GeeVee Growth landing page",
-            profile: {
-              data: {
-                type: "profile",
-                attributes: { email: email, first_name: name, properties: { role: role, demo_requested: "GeeVee Growth" } },
-              },
-            },
-          },
-          relationships: { list: { data: { type: "list", id: KLAVIYO.listId } } },
-        },
-      }),
-    })
-      .then(function (r) {
-        if (!r.ok) throw new Error("Klaviyo answered " + r.status);
-        form.reset();
-        say("done", "Thanks. We’ll be in touch to book your demo.");
-      })
-      .catch(function () {
-        say("error", "Something went wrong. Please try again, or email hello@geevee.app.");
-      })
-      .then(function () {
-        button.disabled = false;
-      });
-  });
-})();
+{
+const S={NSW:{n:'New South Wales',c:1.85,m:5.8,l:1.1},VIC:{n:'Victoria',c:1.80,m:5.9,l:1.5},QLD:{n:'Queensland',c:2.48,m:7.5,l:1.0},SA:{n:'South Australia',c:1.76,m:7.5,l:1.9},WA:{n:'Western Australia',c:2.03,m:8.7,l:1.7},TAS:{n:'Tasmania',c:2.34,m:8.7,l:2.0},ACT:{n:'Australian Capital Territory',c:1.77,m:7.1,l:1.2},NT:{n:'Northern Territory',c:2.41,m:8.5,l:1.0}};
+const D={state:'VIC',sLeads:3,sPrice:850000,sConv:10,rLeads:4,rRent:600,rConv:25,cost:99};
+const $=id=>document.getElementById(id);
+const ids=['sLeads','sPrice','sComm','sConv','rLeads','rRent','rMgmt','rLet','rConv','cost'];
+let st;
+try{st=Object.assign({},D,JSON.parse(localStorage.getItem('gv-growth-roi-2')||'{}'))}catch(e){st=Object.assign({},D)}
+if(!S[st.state])st.state='VIC';
+if(st.cost===100)st.cost=99;
+const money=v=>'$'+Math.round(v).toLocaleString('en-AU');
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0};
+function setState(k,keep){
+st.state=k;
+const s=S[k];
+if(!keep||st.sComm==null)st.sComm=s.c;
+if(!keep||st.rMgmt==null)st.rMgmt=s.m;
+if(!keep||st.rLet==null)st.rLet=s.l;
+$('sComm').value=st.sComm;$('rMgmt').value=st.rMgmt;$('rLet').value=st.rLet;
+$('states').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+$('statenote').textContent=s.n+' averages: '+s.c.toFixed(2)+'% commission, '+s.m+'% management fee, '+s.l+(s.l===1?' week':' weeks')+' letting fee.';
+calc();
+}
+function hint(id,val,avg,unit){
+const h=$(id+'Hint');
+if(Math.abs(num(id)-avg)<1e-9){h.textContent='State average';return}
+h.innerHTML='';
+const t=document.createElement('span');t.textContent='State average is '+avg+unit+'. ';
+const b=document.createElement('button');b.type='button';b.className='reset';b.textContent='Reset';
+b.addEventListener('click',()=>{$(id).value=avg;calc()});
+h.append(t,b);
+}
+function calc(){
+ids.forEach(id=>st[id]=$(id).value===''?'':num(id));
+try{localStorage.setItem('gv-growth-roi-2',JSON.stringify(st))}catch(e){}
+const s=S[st.state];
+hint('sComm',num('sComm'),s.c,'%');hint('rMgmt',num('rMgmt'),s.m,'%');hint('rLet',num('rLet'),s.l,' weeks');
+const sEach=num('sPrice')*num('sComm')/100;
+const rEach=num('rRent')*52*num('rMgmt')/100+num('rRent')*num('rLet');
+const sPotWk=num('sLeads')*sEach, rPotWk=num('rLeads')*rEach;
+const sWk=sPotWk*Math.min(num('sConv'),100)/100, rWk=rPotWk*Math.min(num('rConv'),100)/100;
+const wk=sWk+rWk, yr=wk*52;
+$('sEach').textContent=money(sEach);$('rEach').textContent=money(rEach);
+$('wk').textContent=money(wk);$('mo').textContent=money(yr/12);$('yr').textContent=money(yr);$('yr2').textContent=money(yr);
+$('yrNote').textContent=Math.round(num('sLeads')*52*num('sConv')/100)+' sales and '+Math.round(num('rLeads')*52*num('rConv')/100)+' managed properties a year, at your conversion rates.';
+$('sYr').textContent=money(sWk*52);$('rYr').textContent=money(rWk*52);
+const mx=Math.max(sWk,rWk)||1;
+$('sBar').style.width=(sWk/mx*100)+'%';$('rBar').style.width=(rWk/mx*100)+'%';
+$('pot').textContent=money((sPotWk+rPotWk)*52);
+window.gvRoi={state:st.state,valuePerYear:Math.round(yr),salesLeadsPerWeek:num('sLeads'),rentalLeadsPerWeek:num('rLeads')};
+const c=num('cost'),roi=$('ret');
+if(c>0){
+const yc=c*12;
+roi.classList.remove('empty');
+$('retX').textContent=(yr/yc).toLocaleString('en-AU',{maximumFractionDigits:1})+'× return';
+$('retNote').textContent=money(yr)+' in expected value for '+money(yc)+' a year of GeeVee Growth: '+money(yr-yc)+' more than it costs.';
+}else{
+roi.classList.add('empty');$('retX').textContent='Enter your price';$('retNote').textContent='Add your GeeVee Growth cost per month to see the return.';
+}
+}
+$('states').innerHTML=Object.keys(S).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="false" title="'+S[k].n+'">'+k+'</button>').join('');
+$('states').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setState(b.dataset.k,false)});
+ids.forEach(id=>{if(st[id]!==undefined&&st[id]!=='')$(id).value=st[id];$(id).addEventListener('input',calc)});
+setState(st.state,true);
+}
 </script>
-</body>
-</html>
+<!-- ============ BOOK A DEMO: details, then Calendly ============ -->
+<style>
+.bk{position:fixed;inset:0;z-index:50;background:#F6F7F7;overflow-y:auto;display:none;font-family:'Inter',Arial,sans-serif;color:#18191B}
+.bk.open{display:block}
+body.bk-lock{overflow:hidden}
+.bk *{box-sizing:border-box;min-width:0}
+.bk-top{position:sticky;top:0;z-index:2;background:rgba(246,247,247,.95);backdrop-filter:blur(10px);border-bottom:1px solid #E6E8EA}
+.bk-top>div{max-width:1240px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bk-logo{display:flex;align-items:center;gap:10px;font:600 18px 'Geist',Arial,sans-serif}
+.bk-back{font:600 14px 'Inter',Arial,sans-serif;color:#18191B;background:#fff;border:1px solid #E3E4E6;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.bk-wrap{max-width:1240px;margin:0 auto;padding:40px 24px 72px}
+.bk-steps{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none;font-size:14px;color:#5B5F66}
+.bk-steps li{display:flex;align-items:center;gap:10px}
+.bk-steps b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#E3E4E6;color:#5B5F66}
+.bk-steps li[aria-current] {color:#18191B;font-weight:600}
+.bk-steps li[aria-current] b,.bk-steps li.done b{background:#4FBFCA;color:#0E2F33}
+.bk-steps hr{width:40px;border:0;border-top:1px solid #DDE0E3;margin:0}
+.bk h2{margin:0;font:400 clamp(32px,3.6vw,48px)/1.1 'Geist',Arial,sans-serif;letter-spacing:-.025em}
+.bk h2 span{color:#1A7480}
+.bk h2:focus{outline:none}
+.bk .sub{margin:12px 0 0;font-size:17px;color:#5B5F66;max-width:620px}
+.bk-grid{margin-top:32px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.bk-grid.cal{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+@media(max-width:900px){.bk-grid,.bk-grid.cal{grid-template-columns:minmax(0,1fr)}}
+.bk-card{background:#fff;border:1px solid #E3E4E6;border-radius:22px;padding:28px}
+.bk-card.alt{background:#EEF1F2;border-color:#EEF1F2}
+.bk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.bk-fields{grid-template-columns:minmax(0,1fr)}}
+.bk-f.full{grid-column:1/-1}
+.bk-f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.bk-f label i{font-style:normal;font-weight:400;color:#5B5F66}
+.bk-f input,.bk-f select{width:100%;min-height:48px;border:1px solid #DDE0E3;border-radius:12px;background:#F6F7F7;padding:10px 14px;font:16px 'Inter',Arial,sans-serif;color:#18191B;outline:none}
+.bk-f input:focus,.bk-f select:focus{border-color:#4FBFCA;box-shadow:0 0 0 3px rgba(79,191,202,.3);background:#fff}
+.bk-f input[aria-invalid=true]{border-color:#C2410C}
+.bk-err{display:block;min-height:18px;margin-top:4px;font-size:13px;color:#C2410C}
+.bk-go{margin-top:8px;border:0;background:#4FBFCA;color:#0E2F33;font:600 16px 'Inter',Arial,sans-serif;padding:16px 28px;border-radius:999px;cursor:pointer;min-height:48px}
+.bk-go:hover{background:#45AFB9}
+.bk-go:focus-visible,.bk-back:focus-visible,.bk-link:focus-visible{outline:3px solid #1A7480;outline-offset:2px}
+.bk-fine{margin:14px 0 0;font-size:13px;color:#5B5F66}
+.bk-k{margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;color:#1A7480}
+.bk-list{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:15px}
+.bk-list li{display:flex;gap:12px}
+.bk-list svg{flex:none;margin-top:2px}
+.bk-link{font:600 14px 'Inter',Arial,sans-serif;color:#1A7480;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bk-you{margin:14px 0 0;font-size:15px;line-height:1.6}
+.bk-you b{font-weight:600}
+.bk-cal{background:#fff;border:1px solid #E3E4E6;border-radius:22px;overflow:hidden;min-height:700px;position:relative}
+.bk-cal .calendly-inline-widget{height:700px;min-width:280px}
+.bk-calmsg{padding:40px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.bk-calmsg p{margin:0;color:#5B5F66;font-size:15px;max-width:460px}
+.bk-calopen{display:inline-block;background:#4FBFCA;color:#0E2F33!important;text-decoration:none;font:600 15px 'Inter',Arial,sans-serif;padding:14px 24px;border-radius:999px}
+.bk-cb{margin-top:16px;padding-top:16px;border-top:1px solid #DDE0E3;font-size:14px;color:#5B5F66}
+.bk-done{max-width:640px}
+</style>
+
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-h1" hidden>
+<div class="bk-top"><div>
+<span class="bk-logo"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 1254 1254"><rect width="1254" height="1254" rx="280" fill="#4FBFCA"></rect><g transform="translate(0 12)" fill="none" stroke="#ffffff" stroke-width="90" stroke-linecap="round" stroke-linejoin="round"><path d="M340 605 L600 360 Q625 340 650 360 L910 605"></path><path d="M525 585 C470 630 430 680 430 740 C430 810 490 872 560 872 L685 872 C760 872 810 790 815 730 C818 700 800 680 775 680 L635 680"></path></g></svg>GeeVee <span style="color:#1A7480">Growth</span></span>
+<button type="button" class="bk-back" id="bk-close">← Back to the page</button>
+</div></div>
+
+<div class="bk-wrap">
+<ol class="bk-steps" aria-label="Progress">
+<li id="bk-s1" aria-current="step"><b>1</b>Your details</li><hr aria-hidden="true">
+<li id="bk-s2"><b>2</b>Book your demo</li>
+</ol>
+
+<!-- Step 1 -->
+<section id="bk-p1">
+<h2 id="bk-h1">Book your <span>GeeVee Growth demo.</span></h2>
+<p class="sub">Tell us about your agency, then pick a time that suits you. It takes about a minute, and there's no payment and no lock-in.</p>
+<div class="bk-grid">
+<form class="bk-card" id="bk-form" novalidate>
+<div class="bk-fields">
+<div class="bk-f"><label for="bk-name">Full name</label><input id="bk-name" name="name" autocomplete="name" required><span class="bk-err" id="bk-name-e"></span></div>
+<div class="bk-f"><label for="bk-agency">Agency name</label><input id="bk-agency" name="agency" autocomplete="organization" required><span class="bk-err" id="bk-agency-e"></span></div>
+<div class="bk-f"><label for="bk-email">Work email address</label><input id="bk-email" name="email" type="email" autocomplete="email" placeholder="you@agency.com.au" required><span class="bk-err" id="bk-email-e"></span></div>
+<div class="bk-f"><label for="bk-mobile">Mobile number</label><input id="bk-mobile" name="mobile" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" required><span class="bk-err" id="bk-mobile-e"></span></div>
+<div class="bk-f"><label for="bk-role">I am a…</label><select id="bk-role" name="role"><option>Agency owner or principal</option><option>Sales agent</option><option>Property manager</option><option>Marketing or operations</option><option>Other</option></select><span class="bk-err"></span></div>
+<div class="bk-f"><label for="bk-suburbs">Suburbs you want to be found in <i>(optional)</i></label><input id="bk-suburbs" name="suburbs" placeholder="e.g. Coburg, Brunswick, Preston"><span class="bk-err"></span></div>
+<div class="bk-f full"><label for="bk-site">Agency website <i>(optional)</i></label><input id="bk-site" name="website" type="url" inputmode="url" autocomplete="url" placeholder="agency.com.au"><span class="bk-err"></span></div>
+</div>
+<button type="submit" class="bk-go">Continue to book your demo →</button>
+<p class="bk-fine">No payment details needed. We'll only use your details to arrange your demo.</p>
+</form>
+<aside class="bk-card alt">
+<p class="bk-k">WHAT HAPPENS NEXT</p>
+<ul class="bk-list" id="bk-next"></ul>
+</aside>
+</div>
+</section>
+
+<!-- Step 2 -->
+<section id="bk-p2" hidden>
+<h2 id="bk-h2" tabindex="-1">Pick a time <span>that suits you.</span></h2>
+<p class="sub">Choose a time for a 30-minute video call with our team.</p>
+<div class="bk-grid cal">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="bk-card">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><p class="bk-k">YOUR DETAILS</p><button type="button" class="bk-link" id="bk-edit">Edit</button></div>
+<p class="bk-you" id="bk-you"></p>
+</div>
+<div class="bk-card alt">
+<p class="bk-k">DURING YOUR DEMO WE'LL</p>
+<ul class="bk-list" id="bk-agenda"></ul>
+<p class="bk-cb">Can't find a suitable time? <button type="button" class="bk-link" id="bk-callback">Request a callback</button><span id="bk-cbmsg"></span></p>
+</div>
+</div>
+<div class="bk-cal" id="bk-cal"></div>
+</div>
+</section>
+
+<!-- Done -->
+<section id="bk-p3" hidden class="bk-done">
+<h2 id="bk-h3" tabindex="-1">You're booked in. <span>Talk soon.</span></h2>
+<p class="sub" id="bk-p3t">Your calendar invite is on its way. We'll come prepared with where your agency shows up in Google and AI answers today.</p>
+<button type="button" class="bk-go" id="bk-finish" style="margin-top:28px">Back to the page</button>
+</section>
+</div>
+</div>
+
+<script>
+{
+/* ===== SETTINGS (filled in for the live site) ===== */
+const CALENDLY_URL = 'https://calendly.com/hello-geevee/30min'; // your Calendly event link
+const LEAD_WEBHOOK = ''; // optional: a URL that accepts a JSON POST (Zapier, Make, HubSpot form, your CRM). Leave '' to skip.
+const CALLBACK_EMAIL = 'hello@geevee.app';
+const BOOK_PAGE = '/growth/book-a-demo'; // step 2 lives on its own URL so Meta can count it as a conversion
+const HOME_PAGE = '/growth'; // where "Back to the page" goes from the booking page
+/* ============================================================= */
+
+const $=id=>document.getElementById(id);
+const tick='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A7480" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"></path></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('bk-next').innerHTML=['Pick a time that suits you on the next screen','We check where your agency shows up in Google and AI answers before the call','A 30-minute video demo, tailored to your suburbs','No payment details, no lock-in contract'].map(t=>'<li>'+tick+t+'</li>').join('');
+$('bk-agenda').innerHTML=['Show you where your agency appears in ChatGPT, Google AI, Perplexity and Gemini today','Find the questions sellers and landlords ask about your suburbs','Walk through how articles are written in your voice and approved by you','Run your numbers through the ROI calculator together'].map(t=>'<li>'+tick+t+'</li>').join('');
+
+const bk=$('bk'),ok=/^https:\/\/calendly\.com\/[^ ]+$/.test(CALENDLY_URL)&&!/YOUR-CALENDLY-LINK/.test(CALENDLY_URL);
+const IS_BOOK_PAGE=document.body.hasAttribute('data-book-page');
+let lead=null,lastFocus=null,calLoaded=false;
+try{lead=JSON.parse(sessionStorage.getItem('gv-lead')||'null')}catch(e){}
+const px=(ev,data)=>{try{if(window.fbq)fbq('track',ev,data||{})}catch(e){}};
+
+function open(){
+  lastFocus=document.activeElement;
+  bk.hidden=false;bk.classList.add('open');document.body.classList.add('bk-lock');bk.scrollTop=0;
+  show(IS_BOOK_PAGE&&lead?2:1);
+}
+function close(){
+  if(IS_BOOK_PAGE){location.href=HOME_PAGE;return}
+  bk.classList.remove('open');bk.hidden=true;document.body.classList.remove('bk-lock');
+  if(location.hash==='#book')history.replaceState(null,'',location.pathname+location.search);
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function show(n){
+  [1,2,3].forEach(i=>$('bk-p'+i).hidden=i!==n);
+  $('bk-s1').toggleAttribute('aria-current',n===1);$('bk-s2').toggleAttribute('aria-current',n>=2);
+  $('bk-s1').classList.toggle('done',n>1);$('bk-s2').classList.toggle('done',n===3);
+  bk.scrollTop=0;
+  if(n===1&&lead)['name','agency','email','mobile','role','suburbs','website'].forEach(k=>{const el=$('bk-'+(k==='website'?'site':k));if(el&&lead[k])el.value=lead[k]});
+  if(n===1)setTimeout(()=>$('bk-name').focus(),30);
+  if(n===2){renderYou();loadCal();setTimeout(()=>$('bk-h2').focus(),30)}
+  if(n===3)setTimeout(()=>$('bk-h3').focus(),30);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href="#book"],[data-book]');
+  if(a){e.preventDefault();open()}
+});
+if(IS_BOOK_PAGE||location.hash==='#book')open();
+$('bk-close').addEventListener('click',close);$('bk-finish').addEventListener('click',close);
+$('bk-edit').addEventListener('click',()=>show(1));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bk.classList.contains('open'))close()});
+
+/* Step 1: validate */
+const rules={name:v=>v.trim().length>1||'Please enter your name',agency:v=>v.trim().length>1||'Please enter your agency name',email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email address',mobile:v=>v.replace(/\D/g,'').length>=8||'Please enter a mobile number'};
+function check(k){
+  const el=$('bk-'+k),r=rules[k](el.value),bad=r!==true;
+  el.setAttribute('aria-invalid',bad);$('bk-'+k+'-e').textContent=bad?r:'';return !bad;
+}
+Object.keys(rules).forEach(k=>$('bk-'+k).addEventListener('blur',()=>{if($('bk-'+k).value)check(k)}));
+$('bk-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=Object.keys(rules).filter(k=>!check(k));
+  if(bad.length){$('bk-'+bad[0]).focus();return}
+  const f=new FormData(e.target);lead=Object.fromEntries([...f.entries()].map(([k,v])=>[k,String(v).trim()]));
+  lead.source='GeeVee Growth landing page';lead.roi=window.gvRoi||null;
+  try{sessionStorage.setItem('gv-lead',JSON.stringify(lead))}catch(e){}
+  send('details');joinKlaviyo();px('Lead',{content_name:'GeeVee Growth demo'});
+  if(!IS_BOOK_PAGE){location.href=BOOK_PAGE;return}
+  calLoaded=false;show(2);
+});
+
+function joinKlaviyo(){
+  const [first,...rest]=lead.name.split(/\s+/);
+  const profile={email:lead.email,first_name:first,last_name:rest.join(' '),properties:{agency:lead.agency,mobile:lead.mobile,role:lead.role,suburbs:lead.suburbs,website:lead.website}};
+  try{fetch('https://a.klaviyo.com/client/subscriptions?company_id=VwV7Rd',{method:'POST',headers:{'Content-Type':'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:lead.source,profile:{data:{type:'profile',attributes:profile}}},relationships:{list:{data:{type:'list',id:'SGWAzs'}}}}}),keepalive:true}).catch(()=>{})}catch(e){}
+}
+
+function send(type,extra){
+  if(!LEAD_WEBHOOK||!lead)return;
+  try{fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type,submitted:new Date().toString()},lead,extra||{})),keepalive:true}).catch(()=>{})}catch(e){}
+}
+
+function renderYou(){
+  if(!lead)return;
+  $('bk-you').innerHTML='<b>'+esc(lead.name)+'</b><br>'+esc(lead.agency)+(lead.role?' · '+esc(lead.role):'')+'<br>'+esc(lead.email)+'<br>'+esc(lead.mobile)+(lead.suburbs?'<br>Suburbs: '+esc(lead.suburbs):'');
+}
+
+/* Step 2: Calendly, prefilled with their details */
+function calUrl(embed){
+  const u=new URL(CALENDLY_URL);
+  u.searchParams.set('name',lead.name);u.searchParams.set('email',lead.email);
+  u.searchParams.set('a1',lead.agency+(lead.suburbs?' ('+lead.suburbs+')':''));
+  u.searchParams.set('location',lead.mobile.replace(/\s/g,''));
+  u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('primary_color','4fbfca');
+  if(embed){u.searchParams.set('embed_type','Inline');u.searchParams.set('embed_domain',location.hostname||'geevee.app')}
+  return u.toString();
+}
+function fallback(msg){
+  $('bk-cal').innerHTML='<div class="bk-calmsg"><p class="bk-k">BOOKING CALENDAR</p><p>'+msg+'</p>'+(ok?'<a class="bk-calopen" href="'+esc(calUrl(false))+'" target="_blank" rel="noopener">Open the booking calendar ↗</a>':'')+'<p>Or email <b>'+CALLBACK_EMAIL+'</b> and we\'ll find a time.</p></div>';
+}
+function loadCal(){
+  if(calLoaded||!lead)return;calLoaded=true;
+  if(!ok){fallback('The booking calendar goes here once the Calendly link is added to this page.');return}
+  $('bk-cal').innerHTML='<iframe title="Book a GeeVee Growth demo" src="'+esc(calUrl(true))+'" style="width:100%;height:700px;border:0;display:block" loading="lazy"></iframe><p style="margin:0;padding:10px 16px;font-size:13px;color:#5B5F66;border-top:1px solid #E3E4E6">Calendar not showing? <a href="'+esc(calUrl(false))+'" target="_blank" rel="noopener">Open it in a new tab</a>.</p>';
+}
+/* Calendly tells the page when a booking is made */
+addEventListener('message',e=>{
+  if(!/^https:\/\/([a-z0-9-]+\.)?calendly\.com$/.test(e.origin))return;
+  const ev=e.data&&e.data.event;
+  if(ev==='calendly.event_scheduled'){send('booked',{calendly:e.data.payload||null});px('Schedule',{content_name:'GeeVee Growth demo'});show(3)}
+});
+
+/* Callback request */
+$('bk-callback').addEventListener('click',()=>{
+  if(LEAD_WEBHOOK){send('callback');$('bk-cbmsg').textContent=' Thanks. We\'ll call you on '+lead.mobile+' within one business day.';return}
+  const body='Hi GeeVee team,\n\nPlease call me back about a GeeVee Growth demo.\n\nName: '+lead.name+'\nAgency: '+lead.agency+'\nRole: '+lead.role+'\nEmail: '+lead.email+'\nMobile: '+lead.mobile+(lead.suburbs?'\nSuburbs: '+lead.suburbs:'')+(lead.website?'\nWebsite: '+lead.website:'');
+  location.href='mailto:'+CALLBACK_EMAIL+'?subject='+encodeURIComponent('Callback request: '+lead.agency)+'&body='+encodeURIComponent(body);
+  $('bk-cbmsg').textContent=' Your email app should open with your details filled in. If it doesn\'t, email '+CALLBACK_EMAIL+'.';
+});
+}
+</script>
+
+</body></html>
