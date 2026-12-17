@@ -21,7 +21,7 @@
 // only ever go to the team's own address, never to an address in the request.
 
 const TO = 'hello@geevee.app';
-const FROM = 'notifications@collings.com.au';
+const FROM = 'notifications@geevee.app';
 const FROM_NAME = 'GeeVee Growth';
 const MAX_BODY = 8192;
 const PER_VISITOR = 6; // emails per visitor address per 10 minutes
