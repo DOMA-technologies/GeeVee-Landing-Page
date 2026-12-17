@@ -191,7 +191,7 @@ body.bk-lock{overflow:hidden}
 {
 /* ===== SETTINGS (filled in for the live site) ===== */
 const CALENDLY_URL = 'https://calendly.com/hello-geevee/30min'; // your Calendly event link
-const LEAD_WEBHOOK = ''; // optional: a URL that accepts a JSON POST (Zapier, Make, HubSpot form, your CRM). Leave '' to skip.
+const LEAD_WEBHOOK = '/api/lead'; // our own server (api/lead.mjs in the site's repo), which emails each submission to the team
 const CALLBACK_EMAIL = 'hello@geevee.app';
 const BOOK_PAGE = '/growth/book-a-demo'; // step 2 lives on its own URL so Meta can count it as a conversion
 const HOME_PAGE = '/growth'; // where "Back to the page" goes from the booking page
@@ -284,9 +284,11 @@ function joinKlaviyo(){
   try{fetch('https://a.klaviyo.com/client/subscriptions?company_id=VwV7Rd',{method:'POST',headers:{'Content-Type':'application/vnd.api+json',revision:'2024-10-15'},body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:lead.source,profile:{data:{type:'profile',attributes:profile}}},relationships:{list:{data:{type:'list',id:'SGWAzs'}}}}}),keepalive:true}).catch(()=>{})}catch(e){}
 }
 
+/* Tells our server (api/lead.mjs), which emails the team. Answers true when the email went. */
+let cbState='';
 function send(type,extra){
-  if(!LEAD_WEBHOOK||!lead)return;
-  try{fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type,submitted:new Date().toString()},lead,extra||{})),keepalive:true}).catch(()=>{})}catch(e){}
+  if(!LEAD_WEBHOOK||!lead)return Promise.resolve(false);
+  try{return fetch(LEAD_WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({type,submitted:new Date().toString()},lead,extra||{})),keepalive:true}).then(r=>r.ok,()=>false)}catch(e){return Promise.resolve(false)}
 }
 
 function renderYou(){
@@ -321,7 +323,16 @@ addEventListener('message',e=>{
 
 /* Callback request */
 $('bk-callback').addEventListener('click',()=>{
-  if(LEAD_WEBHOOK){send('callback');$('bk-cbmsg').textContent=' Thanks. We\'ll call you on '+lead.mobile+' within one business day.';return}
+  /* Sent through our server. If that fails, the visitor's own email app is opened instead (the lines below). */
+  if(LEAD_WEBHOOK&&cbState!=='failed'){
+    if(cbState)return;
+    cbState='sending';$('bk-cbmsg').textContent=' Sending your request...';
+    send('callback').then(ok=>{
+      if(ok){cbState='sent';$('bk-cbmsg').textContent=' Thanks. We\'ll call you on '+lead.mobile+' within one business day.'}
+      else{cbState='failed';$('bk-callback').click()}
+    });
+    return;
+  }
   const body='Hi GeeVee team,\n\nPlease call me back about a GeeVee Growth demo.\n\nName: '+lead.name+'\nAgency: '+lead.agency+'\nRole: '+lead.role+'\nEmail: '+lead.email+'\nMobile: '+lead.mobile+(lead.suburbs?'\nSuburbs: '+lead.suburbs:'')+(lead.website?'\nWebsite: '+lead.website:'');
   location.href='mailto:'+CALLBACK_EMAIL+'?subject='+encodeURIComponent('Callback request: '+lead.agency)+'&body='+encodeURIComponent(body);
   $('bk-cbmsg').textContent=' Your email app should open with your details filled in. If it doesn\'t, email '+CALLBACK_EMAIL+'.';
