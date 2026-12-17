@@ -6151,6 +6151,20 @@ const geeveeContent={
 };
 ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(GeeVeeLanding,geeveeContent));
 </script>
+<script>
+(function () {
+  if (location.hash !== "#waitlist") return;
+  var tries = 0;
+  var timer = setInterval(function () {
+    var el = document.querySelector('[data-sec="waitlist"]');
+    if (el) {
+      clearInterval(timer);
+      setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 300);
+      window.addEventListener("load", function () { el.scrollIntoView({ block: "start" }); });
+    } else if (++tries > 50) clearInterval(timer);
+  }, 100);
+})();
+</script>
 
 </body>
 </html>
